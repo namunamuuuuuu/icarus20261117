@@ -1,0 +1,22 @@
+/* 余白 公開サイト：読書と収益活動の進捗 */
+#time-dashboard { margin:54px 0 22px; }
+#time-dashboard .tp-wrap { border-top:1px solid #e2e7df;padding-top:32px; }
+#time-dashboard .tp-eyebrow { font-size:10px;letter-spacing:.2em;font-weight:700;color:#899889;margin-bottom:12px; }
+#time-dashboard .tp-heading {font-family:'Noto Serif JP',serif;font-size:27px;font-weight:500;letter-spacing:.06em;margin:0 0 10px;}
+#time-dashboard .tp-intro {font-size:12px;line-height:1.9;color:#80877e;margin:0 0 20px;}
+#time-dashboard .tp-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+#time-dashboard .tp-card {background:#fff;border:1px solid #e5e9e2;border-radius:10px;padding:22px;min-width:0;}
+#time-dashboard .tp-card-title {margin:0 0 8px;font-size:16px;font-weight:600;}
+#time-dashboard .tp-value {font-weight:700;font-size:25px;font-variant-numeric:tabular-nums;}
+#time-dashboard .tp-track {background:#e9ede7;height:11px;border-radius:99px;overflow:hidden;margin:12px 0 8px;}
+#time-dashboard .tp-bar {height:100%;width:0;background:#6d8d72;border-radius:99px;}
+#time-dashboard .tp-bar-earning {background:#988566;}
+#time-dashboard .tp-row {display:flex;justify-content:space-between;gap:10px;}
+#time-dashboard .tp-meta {font-size:11px;color:#92988f;}
+#time-dashboard .tp-breakdown {margin-top:22px;max-height:390px;overflow:auto;}
+#time-dashboard .tp-item {display:flex;justify-content:space-between;gap:16px;align-items:start;padding:10px 0;border-top:1px solid #eef0ec;font-size:12px;line-height:1.6;}
+#time-dashboard .tp-item-name {overflow-wrap:anywhere;min-width:0;}
+#time-dashboard .tp-item-hours {flex:none;font-variant-numeric:tabular-nums;}
+#time-dashboard .tp-combined {border-radius:6px;background:#e9eee7;margin:18px 0 8px;padding:16px;font-size:13px;font-weight:600;color:#425d47;}
+#time-dashboard .tp-muted,#time-dashboard .tp-updated {font-size:11px;color:#939a91;}
+@media(max-width:760px){#time-dashboard .tp-grid{grid-template-columns:1fr}#time-dashboard .tp-card{padding:18px}#time-dashboard .tp-heading{font-size:24px}}

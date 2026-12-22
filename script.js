@@ -69,6 +69,13 @@
   function show(view, label) {
     $('list-view').classList.toggle('hidden', view !== 'list');
     $('read-view').classList.toggle('hidden', view !== 'read');
+    $('time-view').classList.toggle('hidden', view !== 'time');
+    $('book-request-section').classList.toggle('hidden', view === 'time');
+    document.querySelector('[data-view="time"]').classList.toggle('active', view === 'time');
+    document.querySelector('[data-view="home"]').classList.toggle('active', view === 'list' && state.category === 'すべて');
+    if (view === 'time') {
+      document.querySelectorAll('#category-nav .nav-item').forEach(item => item.classList.remove('active'));
+    }
     $('breadcrumb-current').textContent = label;
     document.querySelector('.sidebar').classList.remove('open');
     scrollTo(0,0);
@@ -125,6 +132,12 @@
     show('read',note.title);
   }
   function handleHash() {
+    if (location.hash === '#time') {
+      nav();
+      $('all-count').textContent = state.notes.length;
+      show('time', '時間記録');
+      return;
+    }
     const match=location.hash.match(/^#note\/(.+)$/);
     if(match){try {openArticle(decodeURIComponent(match[1]));return;}catch{}}
     renderList();
@@ -133,6 +146,10 @@
   $('sort-select').addEventListener('change',renderList);
   $('read-back').addEventListener('click',()=>{location.hash='home';renderList();});
   document.querySelector('[data-view="home"]').addEventListener('click',()=>{state.category='すべて';location.hash='home';renderList();});
+  document.querySelector('[data-view="time"]').addEventListener('click',()=>{
+    if (location.hash !== '#time') location.hash='time';
+    else show('time','時間記録');
+  });
   $('mobile-menu').addEventListener('click',()=>document.querySelector('.sidebar').classList.toggle('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.sidebar').classList.remove('open');});
   document.addEventListener('click',e=>{if(!e.target.closest('.sidebar')&&!e.target.closest('#mobile-menu'))document.querySelector('.sidebar').classList.remove('open');});

@@ -18,7 +18,7 @@
 </script>
 <!-- End Google Analytics 4 -->
 
-  <link rel="stylesheet" href="tracker-public.css?v=weekly-v6" />
+  <link rel="stylesheet" href="tracker-public.css?v=weekly-v7" />
   <script src="tracker-public.js?v=weekly-v6" defer></script>
 </head>
 <body>
@@ -30,6 +30,10 @@
         <button class="nav-item active" data-view="home"><span class="nav-symbol">⌂</span> すべての文章 <span id="all-count" class="nav-number">0</span></button>
         
         
+      </nav>
+      <div class="sidebar-label spaced">JOURNAL</div>
+      <nav class="nav" aria-label="時間記録">
+        <button type="button" class="nav-item" data-view="time" aria-controls="time-view"><span class="nav-symbol" aria-hidden="true">▥</span> 時間記録</button>
       </nav>
       <div class="sidebar-label spaced">CATEGORIES</div>
       <div id="category-nav" class="nav category-nav"></div>
@@ -66,7 +70,9 @@
           <p id="book-request-result" class="book-request-result" role="status" aria-live="polite" hidden></p>
         </div>
       </section>
-      <div id="time-dashboard" aria-label="本ごとの読書時間と10,000時間への進捗"></div>
+      <section id="time-view" class="view hidden" aria-label="時間記録">
+        <div id="time-dashboard" aria-label="本ごとの読書時間と10,000時間への進捗"></div>
+      </section>
       <footer class="site-footer"><span>© <span id="footer-year"></span> 余白 — a place for thoughts.</span><span><a href="privacy.html">プライバシー</a> · MADE WITH WORDS & SILENCE</span></footer>
     </main>
   </div>

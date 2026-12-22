@@ -18,8 +18,8 @@
 </script>
 <!-- End Google Analytics 4 -->
 
-  <link rel="stylesheet" href="tracker-public.css?v=weekly-v5" />
-  <script src="tracker-public.js?v=weekly-v5" defer></script>
+  <link rel="stylesheet" href="tracker-public.css?v=weekly-v6" />
+  <script src="tracker-public.js?v=weekly-v6" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -44,7 +44,7 @@
 
       <section id="list-view" class="view">
         <div class="hero"><p class="eyebrow">THOUGHTS, WRITTEN DOWN.</p><h1>思考に、<em>余白</em>を。</h1><p class="hero-subtitle">書き残した思考や文章を、自由に読める場所。<br />ここに少しずつ、書き残していく。</p></div>
-        <div id="time-dashboard" aria-label="本ごとの読書時間と10,000時間への進捗"></div>
+        
         <div class="section-heading"><div><span class="eyebrow">THE ARCHIVE</span><h2 id="list-heading">すべての文章 <span id="result-count" class="light-number">0</span></h2></div><div class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="search-input" placeholder="タイトル・本文から検索" aria-label="文章を検索" /></div></div>
         <div class="filter-row"><div id="filter-chips" class="filter-chips"></div><select id="sort-select" aria-label="並び替え"><option value="updated">更新が新しい順</option><option value="oldest">更新が古い順</option><option value="title">タイトル順</option></select></div>
         <div class="notes-grid" id="notes-grid"></div>
@@ -66,6 +66,7 @@
           <p id="book-request-result" class="book-request-result" role="status" aria-live="polite" hidden></p>
         </div>
       </section>
+      <div id="time-dashboard" aria-label="本ごとの読書時間と10,000時間への進捗"></div>
       <footer class="site-footer"><span>© <span id="footer-year"></span> 余白 — a place for thoughts.</span><span><a href="privacy.html">プライバシー</a> · MADE WITH WORDS & SILENCE</span></footer>
     </main>
   </div>

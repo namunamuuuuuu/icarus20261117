@@ -1,4 +1,4 @@
-/* Yohaku weekly reading dashboard v5: date-based stacked sessions, Japan time. */
+/* Yohaku weekly reading dashboard v6: navigable weekly stacked reading sessions, Japan time. */
 (() => {
   'use strict';
   const root = document.getElementById('time-dashboard');
@@ -74,20 +74,37 @@
     const card = make(metrics, 'div', 'wr-metric');
     make(card, 'span', 'wr-metric-icon', icon);
     const contents = make(card, 'div', 'wr-metric-content');
-    make(contents, 'p', 'wr-metric-name', label);
-    return make(contents, 'strong', 'wr-metric-value', '—');
+    const name = make(contents, 'p', 'wr-metric-name', label);
+    const value = make(contents, 'strong', 'wr-metric-value', '—');
+    return {name, value};
   };
-  const todayValue = metric('▤', '今日の読書時間');
-  const weekValue = metric('▦', '今週の合計');
-  const averageValue = metric('◷', '1日あたりの平均');
+  const todayMetric = metric('▤', '今日の読書時間');
+  const weekMetric = metric('▦', '今週の合計');
+  const averageMetric = metric('◷', '1日あたりの平均');
 
   const panel = make(main, 'section', 'wr-week-panel');
   const panelHead = make(panel, 'div', 'wr-panel-header');
   const panelTitle = make(panelHead, 'div', 'wr-panel-title');
-  make(panelTitle, 'h3', '', '今週の読書時間');
+  const weekTitle = make(panelTitle, 'h3', '', '今週の読書時間');
   const range = make(panelTitle, 'span', 'wr-date-range', '—');
+  range.setAttribute('aria-live','polite');
+  const weekNav = make(panel, 'nav', 'wr-week-nav');
+  weekNav.setAttribute('aria-label','表示する週を切り替える');
+  const prevButton = make(weekNav, 'button', 'wr-nav-btn', '‹ 前週');
+  prevButton.type = 'button';
+  prevButton.setAttribute('aria-label','前の週を表示');
+  const currentButton = make(weekNav, 'button', 'wr-nav-btn wr-today-btn', '今週へ');
+  currentButton.type = 'button';
+  const nextButton = make(weekNav, 'button', 'wr-nav-btn', '翌週 ›');
+  nextButton.type = 'button';
+  nextButton.setAttribute('aria-label','次の週を表示');
+  const dateLabel = make(weekNav, 'label', 'wr-date-selector');
+  make(dateLabel, 'span', '', '日付から選択');
+  const datePicker = make(dateLabel, 'input', 'wr-date-picker');
+  datePicker.type = 'date';
+  datePicker.setAttribute('aria-label','表示する週に含まれる日付');
   const weekPill = make(panelHead, 'div', 'wr-week-pill');
-  make(weekPill, 'span', '', '今週の合計');
+  const pillLabel = make(weekPill, 'span', '', '今週の合計');
   const pillValue = make(weekPill, 'strong', '', '—');
   const chart = make(panel, 'div', 'wr-chart');
   chart.setAttribute('role', 'img');
@@ -125,8 +142,29 @@
   const updated = make(footer, 'span', '', '');
 
   let cached = null;
-  let renderedWeek = null;
+  // null means follow the current calendar week, including when Monday changes.
+  let selectedMonday = null;
   let fetching = false;
+  const startOfWeek = key => {
+    const dow = new Date(key + 'T00:00:00Z').getUTCDay();
+    return addDays(key, -(dow === 0 ? 6 : dow - 1));
+  };
+  const currentMonday = () => thisWeek().days[0];
+  const effectiveMonday = () => selectedMonday || currentMonday();
+  const showWeek = monday => {
+    const current = currentMonday();
+    selectedMonday = monday >= current ? null : monday;
+    if (cached) render(cached);
+  };
+  prevButton.addEventListener('click', () => showWeek(addDays(effectiveMonday(), -7)));
+  nextButton.addEventListener('click', () => showWeek(addDays(effectiveMonday(), 7)));
+  currentButton.addEventListener('click', () => { selectedMonday = null; if (cached) render(cached); });
+  datePicker.addEventListener('change', () => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(datePicker.value)) return;
+    const d = new Date(datePicker.value + 'T00:00:00Z');
+    if (Number.isNaN(d.getTime()) || ymd(d) !== datePicker.value) return;
+    showWeek(startOfWeek(datePicker.value));
+  });
   async function refresh() {
     if (fetching) return;
     fetching = true;
@@ -141,7 +179,7 @@
       console.error('読書ダッシュボード:', error);
       chartStatus.hidden = false;
       chartStatus.textContent = '読書記録を読み込めませんでした。ページを再読み込みしてください。';
-    } finally {fetching = false;}
+    } finally {fetching = false; }
   }
   function rows(list) {
     bookList.replaceChildren();
@@ -170,17 +208,27 @@
     const books = cleanBooks(data.reading);
     const all = books.reduce((sum, e) => sum + e.minutes, 0);
     const sessions = cleanSessions(data.readingSessions);
-    const {today, days} = thisWeek();
-    renderedWeek = days[0];
+    const today = todayInJapan();
+    const currentStart = currentMonday();
+    const viewedStart = effectiveMonday();
+    const days = WEEK.map((_, i) => addDays(viewedStart, i));
     const daily = days.map(date => sessions ? sessions.filter(e => e.date === date) : []);
     const totals = daily.map(list => list.reduce((sum, e) => sum + e.minutes, 0));
-    const thisWeekTotal = totals.reduce((sum, n) => sum + n, 0);
-    const todayTotal = daily[days.indexOf(today)]?.reduce((sum, e) => sum + e.minutes, 0) || 0;
-    todayValue.textContent = duration(todayTotal);
-    weekValue.textContent = duration(thisWeekTotal);
-    averageValue.textContent = duration(Math.round(thisWeekTotal / 7));
-    range.textContent = md(days[0]) + '–' + md(days[6]);
-    pillValue.textContent = duration(thisWeekTotal);
+    const viewedTotal = totals.reduce((sum, n) => sum + n, 0);
+    const todayTotal = sessions ? sessions.filter(e => e.date === today).reduce((sum, e) => sum + e.minutes, 0) : 0;
+    const isCurrent = viewedStart === currentStart;
+    todayMetric.value.textContent = sessions === null ? '—' : duration(todayTotal);
+    weekMetric.name.textContent = isCurrent ? '今週の合計' : '表示週の合計';
+    weekMetric.value.textContent = sessions === null ? '—' : duration(viewedTotal);
+    averageMetric.value.textContent = sessions === null ? '—' : duration(Math.round(viewedTotal / 7));
+    weekTitle.textContent = isCurrent ? '今週の読書時間' : '選択した週の読書時間';
+    range.textContent = md(days[0]) + '–' + md(days[6]) + '（' + days[0].slice(0,4) + '年）';
+    pillLabel.textContent = isCurrent ? '今週の合計' : '表示週の合計';
+    pillValue.textContent = sessions === null ? '—' : duration(viewedTotal);
+    datePicker.value = viewedStart;
+    datePicker.max = today;
+    nextButton.disabled = isCurrent;
+    currentButton.hidden = isCurrent;
     allValue.textContent = duration(all);
     progressFill.style.width = Math.min(100, all / GOAL_MINUTES * 100) + '%';
     progressRate.textContent = percent(all);
@@ -230,9 +278,9 @@
     });
   }
   refresh();
-  // Re-render on the Japan calendar week rollover and refresh while the page stays open.
+  // Follow a new week automatically only when viewing the current week.
   window.setInterval(() => {
-    if (cached && thisWeek().days[0] !== renderedWeek) render(cached);
+    if (cached) render(cached);
     refresh();
   }, 120000);
   document.addEventListener('visibilitychange', () => {

@@ -1,74 +1,71 @@
-/* 余白 / Reading Journal — book-only editorial dashboard */
-#time-dashboard{--tp-green:#2e4438;--tp-ink:#33483b;--tp-line:#dee3da;margin:72px 0 35px;color:var(--tp-ink)}
+/* Yohaku weekly reading dashboard v5 — restrained, literary, responsive. */
+#time-dashboard{--wr-green:#324b3c;--wr-paper:#fdfcf9;--wr-line:#e5e8e1;--wr-muted:#7e8b7e;margin:72px 0 36px;color:#27392d;font-family:'DM Sans','Noto Sans JP',sans-serif}
 #time-dashboard *,#time-dashboard *::before,#time-dashboard *::after{box-sizing:border-box}
-#time-dashboard .tp-wrap{border-top:1px solid #d8ddd5;padding-top:27px}
-#time-dashboard .tp-overline{display:flex;align-items:center;gap:16px;color:#879587;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em}
-#time-dashboard .tp-no{color:#6f8673;letter-spacing:.05em}
-#time-dashboard .tp-overline-label:after{content:'';display:inline-block;width:55px;height:1px;margin-left:14px;vertical-align:middle;background:#becabd}
-#time-dashboard .tp-head{margin:31px 0 28px}
-#time-dashboard .tp-kicker{font-family:'DM Sans',sans-serif;letter-spacing:.23em;font-size:9px;color:#94a094;font-weight:600;margin:0 0 11px}
-#time-dashboard .tp-heading{font-family:'Noto Serif JP',serif;font-size:clamp(28px,3.2vw,40px);font-weight:500;color:#293e31;line-height:1.5;letter-spacing:.07em;margin:0 0 11px}
-#time-dashboard .tp-intro{font-size:12px;letter-spacing:.025em;line-height:2;color:#7d8a7e;margin:0}
-#time-dashboard .tp-hero{position:relative;overflow:hidden;background:var(--tp-green);border-radius:12px;color:#f6f8f1;padding:36px clamp(26px,4.5vw,51px) 32px}
-#time-dashboard .tp-hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 0%,rgba(233,238,215,.12),transparent 52%)}
-#time-dashboard .tp-hero>*{position:relative;z-index:1}
-#time-dashboard .tp-hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:.18em;font-family:'DM Sans',sans-serif;font-weight:600;color:#afc3af}
-#time-dashboard .tp-hero-top span:last-child{color:#92a993;letter-spacing:.1em}
-#time-dashboard .tp-number{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:17px;line-height:1.13}
-#time-dashboard .tp-hours{font-family:'DM Sans',sans-serif;font-weight:500;font-size:clamp(62px,9vw,105px);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-hour-unit{font-size:16px;color:#d3dfd0;font-weight:500}
-#time-dashboard .tp-minutes{font-family:'DM Sans',sans-serif;font-size:17px;color:#d3dfd0;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-motto{font-family:'Noto Serif JP',serif;color:#c6d5c3;font-size:12px;letter-spacing:.04em;line-height:1.9;margin:13px 0 33px}
-#time-dashboard .tp-progress-label{display:flex;justify-content:space-between;gap:20px;align-items:baseline;color:#c0d0bc;font-size:11px;margin-bottom:11px}
-#time-dashboard .tp-progress-label strong{font-family:'DM Sans',sans-serif;font-weight:500;font-size:17px;color:#f8faf3;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-track{height:7px;background:rgba(240,245,233,.18);border-radius:99px;overflow:hidden}
-#time-dashboard .tp-fill{height:100%;width:0;background:#cedbbb;border-radius:inherit;transition:width .4s ease}
-#time-dashboard .tp-stats{margin-top:30px;border-top:1px solid rgba(246,251,238,.17);padding-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#time-dashboard .tp-stat{min-width:0;display:flex;flex-direction:column;gap:8px}
-#time-dashboard .tp-stat:not(:first-child){border-left:1px solid rgba(246,251,238,.17);padding-left:24px}
-#time-dashboard .tp-stat-label{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.19em;color:#abc0aa}
-#time-dashboard .tp-stat-value{font-family:'DM Sans','Noto Sans JP',sans-serif;font-size:clamp(15px,2vw,21px);font-weight:500;letter-spacing:-.015em;color:#f5f8f0;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-list-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:53px 0 19px}
-#time-dashboard .tp-list-kicker{font-size:10px;letter-spacing:.2em;color:#899c89;font-weight:600;font-family:'DM Sans',sans-serif;margin:0 0 8px}
-#time-dashboard .tp-list-title{font-family:'Noto Serif JP',serif;font-weight:500;font-size:23px;letter-spacing:.075em;color:#334738;margin:0}
-#time-dashboard .tp-list-count{font-size:11px;color:#919c91;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-list{border-top:1px solid #d9e0d7}
-#time-dashboard .tp-book-row{display:grid;grid-template-columns:33px minmax(0,1fr) auto;gap:18px;align-items:center;padding:19px 8px 18px 0;border-bottom:1px solid #e5e9e2}
-#time-dashboard .tp-rank{font-family:'DM Sans',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:#a3afa3}
-#time-dashboard .tp-book-info{min-width:0}
-#time-dashboard .tp-book-name{font-size:13px;line-height:1.7;color:#3c5140;overflow-wrap:anywhere}
-#time-dashboard .tp-mini-track{margin-top:11px;height:3px;background:#edf0ea;overflow:hidden;border-radius:3px}
-#time-dashboard .tp-mini-fill{height:100%;background:#829e86;border-radius:inherit}
-#time-dashboard .tp-book-hours{font-family:'DM Sans','Noto Sans JP',sans-serif;font-size:13px;color:#405c45;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-#time-dashboard .tp-empty{padding:37px 16px;text-align:center;color:#8c978b;font-size:12px;line-height:2;border-bottom:1px solid #e5e9e2}
-#time-dashboard .tp-empty-symbol{font-size:26px;color:#a0b09c;margin-bottom:8px}
-#time-dashboard .tp-empty p{margin:0}
-#time-dashboard .tp-more summary{list-style:none;cursor:pointer;font-size:12px;color:#58775d;padding:18px 9px;border-bottom:1px solid #e5e9e2}
-#time-dashboard .tp-more summary::-webkit-details-marker{display:none}
-#time-dashboard .tp-more summary:after{content:' ＋'}
-#time-dashboard .tp-more[open] summary:after{content:' −'}
-#time-dashboard .tp-more summary:focus-visible{outline:2px solid #76957c;outline-offset:3px}
-#time-dashboard .tp-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:23px;color:#9ea99e;font-size:10px;letter-spacing:.03em}
-#time-dashboard .tp-signature{font-family:'DM Sans',sans-serif;letter-spacing:.11em}
-#time-dashboard .tp-loading,#time-dashboard .tp-error{color:#8a958b;font-size:12px;padding:20px 0}
-#time-dashboard .tp-error{color:#9c5959}
-@media(max-width:760px){
- #time-dashboard{margin:54px 0 27px}
- #time-dashboard .tp-hero{padding:29px 25px 26px}
- #time-dashboard .tp-hours{font-size:70px}
- #time-dashboard .tp-stat:not(:first-child){padding-left:13px}
- #time-dashboard .tp-stat-value{font-size:15px}
- #time-dashboard .tp-list-head{margin-top:37px}
-}
-@media(max-width:480px){
- #time-dashboard .tp-hours{font-size:62px}
- #time-dashboard .tp-overline-label:after{width:24px}
- #time-dashboard .tp-hero-top{font-size:9px}
- #time-dashboard .tp-stats{gap:6px}
- #time-dashboard .tp-stat:not(:first-child){padding-left:10px}
- #time-dashboard .tp-stat-value{font-size:13px}
- #time-dashboard .tp-book-row{grid-template-columns:25px minmax(0,1fr) auto;gap:9px}
- #time-dashboard .tp-book-name{font-size:12px}
- #time-dashboard .tp-book-hours{font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){#time-dashboard .tp-fill{transition:none}}
+#time-dashboard .wr-shell{border-top:1px solid #dfe4da;padding-top:29px}
+#time-dashboard .wr-kicker{margin:0 0 10px;font-family:'DM Sans',sans-serif;color:#788b7a;font-size:10px;font-weight:700;letter-spacing:.2em}
+#time-dashboard .wr-heading{font-family:'Noto Serif JP',serif;font-weight:500;font-size:clamp(27px,3.5vw,39px);line-height:1.45;letter-spacing:.08em;margin:0 0 31px;color:#2e3f32}
+#time-dashboard .wr-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--wr-line);background:#fff;border-radius:12px;overflow:hidden}
+#time-dashboard .wr-metric{min-width:0;display:flex;align-items:center;gap:17px;padding:27px 24px;position:relative}
+#time-dashboard .wr-metric:not(:last-child)::after{content:'';position:absolute;right:0;top:23px;bottom:23px;width:1px;background:var(--wr-line)}
+#time-dashboard .wr-metric:first-child{background:#edf2eb}
+#time-dashboard .wr-metric-icon{display:grid;place-items:center;flex:none;width:31px;height:31px;color:#6d806e;font-size:26px}
+#time-dashboard .wr-metric-name{margin:0 0 8px;font-size:11px;font-weight:500;color:#778276;line-height:1.4}
+#time-dashboard .wr-metric-value{display:block;font-family:'DM Sans','Noto Sans JP',sans-serif;font-size:clamp(20px,2.6vw,31px);font-weight:500;letter-spacing:-.045em;color:#2d4533;font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
+#time-dashboard .wr-week-panel{margin-top:19px;background:#fff;border:1px solid var(--wr-line);border-radius:13px;padding:28px 31px 25px;min-width:0}
+#time-dashboard .wr-panel-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:23px}
+#time-dashboard .wr-panel-title{display:flex;align-items:baseline;gap:17px;flex-wrap:wrap}
+#time-dashboard .wr-panel-title h3{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:500;letter-spacing:.05em;margin:0;line-height:1.5}
+#time-dashboard .wr-date-range{color:#8d998d;font-size:11px;font-variant-numeric:tabular-nums}
+#time-dashboard .wr-week-pill{display:flex;align-items:baseline;gap:10px;background:#eef2eb;border-radius:999px;padding:10px 17px;color:#637b65;white-space:nowrap}
+#time-dashboard .wr-week-pill span{font-size:10px}
+#time-dashboard .wr-week-pill strong{font-size:19px;font-weight:500;color:#2f4836;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#time-dashboard .wr-chart{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;min-width:0;overflow-x:auto;padding-top:10px}
+#time-dashboard .wr-axis{height:340px;position:relative;min-width:68px}
+#time-dashboard .wr-tick{position:absolute;right:7px;transform:translateY(50%);color:#939b90;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#time-dashboard .wr-plot{height:340px;position:relative;min-width:455px;flex:1}
+#time-dashboard .wr-grid{position:absolute;inset:auto 0 40px 0;height:272px;pointer-events:none}
+#time-dashboard .wr-gridline{position:absolute;left:0;right:0;border-top:1px dashed #e0e6dc}
+#time-dashboard .wr-columns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+#time-dashboard .wr-day{height:100%;min-width:0;position:relative}
+#time-dashboard .wr-day-total{position:absolute;bottom:calc(48px + var(--wr-col-height,0px));left:50%;transform:translateX(-50%);color:#3b533f;font-size:10px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+#time-dashboard .wr-column{position:absolute;bottom:40px;left:22%;width:56%;max-width:68px;min-width:22px;height:var(--wr-col-height,0px);display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:4px 4px 0 0;overflow:hidden;background:transparent;outline:1px solid transparent}
+#time-dashboard .wr-segment{width:100%;min-height:0;flex:none;border-top:1px solid rgba(255,255,255,.33);box-sizing:border-box}
+#time-dashboard .wr-day-name{position:absolute;bottom:9px;left:0;right:0;text-align:center;color:#788678;font-size:12px;font-weight:500}
+#time-dashboard .wr-today .wr-day-name{color:#2c5438;font-weight:700}
+#time-dashboard .wr-today .wr-column{outline-color:rgba(55,97,66,.1)}
+#time-dashboard .wr-chart-status{font-size:11px;color:#8e9486;line-height:1.8;margin:8px 0 0}
+#time-dashboard .wr-chart-status[hidden]{display:none!important}
+#time-dashboard .wr-progress-panel{margin-top:19px;display:grid;grid-template-columns:minmax(175px,.95fr) minmax(0,1.9fr) auto;align-items:center;gap:24px;padding:28px 30px;border-radius:12px;background:#edf1ea}
+#time-dashboard .wr-progress-left{min-width:0;border-right:1px solid #d8e0d3;padding-right:20px}
+#time-dashboard .wr-caption{color:#788b76;font-size:11px}
+#time-dashboard .wr-progress-left h3{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:500;line-height:1.5;color:#3a503c;margin:6px 0 0;letter-spacing:.025em}
+#time-dashboard .wr-progress-right{min-width:0}
+#time-dashboard .wr-progress-meta{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:10px}
+#time-dashboard .wr-progress-meta span{font-size:11px;color:#748473}
+#time-dashboard .wr-progress-meta strong{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:#2d4735}
+#time-dashboard .wr-progress-track{height:12px;overflow:hidden;background:#d9dfd5;border-radius:40px}
+#time-dashboard .wr-progress-fill{width:0;height:100%;background:#8ba987;border-radius:40px;transition:width .35s ease}
+#time-dashboard .wr-progress-rate{font-family:'DM Sans',sans-serif;color:#466049;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;min-width:59px;text-align:right}
+#time-dashboard .wr-books{margin-top:44px}
+#time-dashboard .wr-books-header{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}
+#time-dashboard .wr-books-header h3{font-family:'Noto Serif JP',serif;font-weight:500;font-size:21px;letter-spacing:.05em;margin:0}
+#time-dashboard .wr-books-header span{font-size:10px;color:#97a296}
+#time-dashboard .wr-book-list{border-top:1px solid #dce2d9}
+#time-dashboard .wr-book-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:15px;align-items:center;padding:16px 4px 14px 0;border-bottom:1px solid #e6ebe4}
+#time-dashboard .wr-book-index{font-size:10px;color:#9ba89b;font-variant-numeric:tabular-nums}
+#time-dashboard .wr-book-info{min-width:0}
+#time-dashboard .wr-book-name{font-size:12px;color:#435b49;overflow-wrap:anywhere;line-height:1.7}
+#time-dashboard .wr-book-track{height:3px;margin-top:8px;background:#edf0e9;border-radius:4px;overflow:hidden}
+#time-dashboard .wr-book-fill{height:100%;background:#809d83;border-radius:4px}
+#time-dashboard .wr-book-duration{font-size:12px;font-weight:600;color:#425e48;white-space:nowrap;font-variant-numeric:tabular-nums}
+#time-dashboard .wr-empty{color:#949f94;font-size:12px;padding:30px 0}
+#time-dashboard .wr-more summary{list-style:none;cursor:pointer;font-size:11px;padding:15px 5px;color:#557860}
+#time-dashboard .wr-more summary::-webkit-details-marker{display:none}
+#time-dashboard .wr-more summary:after{content:' ＋'}
+#time-dashboard .wr-more[open] summary:after{content:' −'}
+#time-dashboard .wr-more summary:focus-visible{outline:2px solid #7eac86;outline-offset:3px}
+#time-dashboard .wr-footer{margin-top:21px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-family:'DM Sans','Noto Sans JP',sans-serif;font-size:10px;color:#9ba59a;letter-spacing:.04em}
+@media(max-width:1100px){#time-dashboard .wr-metric{padding:21px 17px;gap:8px}#time-dashboard .wr-metric-icon{font-size:21px;width:25px}#time-dashboard .wr-metric-value{font-size:24px}#time-dashboard .wr-week-panel{padding:24px 21px}#time-dashboard .wr-progress-panel{padding:24px 21px;gap:13px}}
+@media(max-width:790px){#time-dashboard{margin:54px 0 27px}#time-dashboard .wr-metrics{grid-template-columns:1fr}#time-dashboard .wr-metric{padding:17px 20px}#time-dashboard .wr-metric:not(:last-child)::after{top:auto;bottom:0;right:18px;left:18px;width:auto;height:1px}#time-dashboard .wr-metric-value{font-size:26px}#time-dashboard .wr-panel-header{align-items:start;flex-direction:column}#time-dashboard .wr-progress-panel{grid-template-columns:1fr auto;row-gap:16px}#time-dashboard .wr-progress-left{grid-column:1/-1;border-right:0;border-bottom:1px solid #d8e0d3;padding:0 0 13px}#time-dashboard .wr-progress-meta strong{font-size:19px}#time-dashboard .wr-books{margin-top:34px}}
+@media(max-width:520px){#time-dashboard .wr-week-panel{padding:20px 14px}#time-dashboard .wr-chart{grid-template-columns:55px minmax(0,1fr)}#time-dashboard .wr-axis{min-width:55px}#time-dashboard .wr-progress-panel{padding:21px 17px}#time-dashboard .wr-progress-rate{font-size:13px;min-width:45px}#time-dashboard .wr-book-row{grid-template-columns:23px minmax(0,1fr) auto;gap:8px}#time-dashboard .wr-book-duration{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#time-dashboard .wr-progress-fill{transition:none}}

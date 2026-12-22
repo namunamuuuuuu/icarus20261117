@@ -82,3 +82,19 @@
 #time-dashboard .wr-week-panel .wr-panel-header{margin-bottom:13px}
 #list-view.hidden ~ #time-dashboard{display:none!important}
 @media(max-width:600px){#time-dashboard .wr-week-nav{gap:7px}#time-dashboard .wr-nav-btn{padding:8px 11px}#time-dashboard .wr-date-selector{margin-left:0;width:100%;justify-content:flex-start}}
+
+
+/* Dedicated time-journal view / comfortable reading gutters (v7). */
+#time-view{width:min(1120px,calc(100% - 2 * clamp(24px,5vw,82px)));margin:0 auto;flex:1;min-width:0}
+#time-view #time-dashboard{width:100%;max-width:100%;min-width:0;margin:44px auto 55px;padding-inline:clamp(5px,1vw,12px)}
+#time-view #time-dashboard .wr-shell{border-top:0;padding-top:0;min-width:0}
+#time-view #time-dashboard .wr-books-header{padding-inline:8px}
+#time-view #time-dashboard .wr-book-list{padding-inline:8px}
+#time-view #time-dashboard .wr-book-row{padding-left:6px;padding-right:6px}
+#time-view #time-dashboard .wr-footer{padding-inline:8px;flex-wrap:wrap;line-height:1.7}
+@media(max-width:760px){
+ #time-view{width:calc(100% - 38px)}
+ #time-view #time-dashboard{margin:27px auto 40px;padding-inline:3px}
+ #time-view #time-dashboard .wr-book-list{padding-inline:4px}
+ #time-view #time-dashboard .wr-books-header{padding-inline:4px}
+}

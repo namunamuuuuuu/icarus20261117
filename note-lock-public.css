@@ -1,0 +1,12 @@
+/* Locked articles: minimalist, matching the existing Yohaku reading pages. */
+.note-card.is-locked .card-bottom>span:last-child{color:#55705b;font-weight:600}
+.nl-locked-card{margin:36px auto 48px;max-width:570px;background:#f5f6f0;border:1px solid #dfe7dd;border-radius:12px;padding:35px clamp(22px,4vw,42px);text-align:center}
+.nl-locked-symbol{font-size:27px;color:#55705d;margin-bottom:14px}
+.nl-locked-title{font-family:'Noto Serif JP',serif;font-size:23px;font-weight:500;color:#2e4635;margin:0 0 12px}
+.nl-locked-desc{font-size:12px;line-height:1.9;color:#819184;margin:0 0 23px}
+.nl-unlock-form{display:flex;flex-direction:column;gap:12px;max-width:350px;margin:0 auto}
+.nl-unlock-input{width:100%;font:inherit;font-size:16px;border:1px solid #cbd8cb;border-radius:7px;background:white;color:#23372b;padding:13px 14px}
+.nl-unlock-input:focus{outline:2px solid #96ac98;outline-offset:2px}
+.nl-unlock-button{font:600 13px 'Noto Sans JP',sans-serif;border:0;border-radius:7px;background:#375340;color:#fff;padding:13px 16px;cursor:pointer}
+.nl-unlock-button:disabled{opacity:.65;cursor:wait}
+.nl-unlock-error{min-height:18px;font-size:12px;color:#a44848;margin:3px 0 0}

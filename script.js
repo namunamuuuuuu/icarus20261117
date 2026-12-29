@@ -53,13 +53,19 @@
     flush();
     return output || '<p>本文はまだありません。</p>';
   }
+  // YOHK_ENCRYPTED_NOTES_V1: support locked and consciously public notes.
   function normalizeNote(note) {
-    if (!note || typeof note !== 'object' || typeof note.title !== 'string' || typeof note.content !== 'string') return null;
+    if (!note || typeof note !== 'object' || typeof note.title !== 'string') return null;
+    const locked=note.access?.mode==='protected';
+    if (!locked && typeof note.content!=='string') return null;
     return {
-      id: String(note.id || ''), title: note.title.slice(0,140), content: note.content.slice(0,300000),
-      excerpt: String(note.excerpt || '').slice(0,220), category: String(note.category || 'その他').slice(0,40),
-      tags: Array.isArray(note.tags) ? note.tags.filter(t=>typeof t==='string').slice(0,20) : [],
-      createdAt: note.createdAt || '', updatedAt: note.updatedAt || ''
+      id:String(note.id||''), title:note.title.slice(0,140),
+      content:locked?'':note.content.slice(0,300000),
+      excerpt:locked?'':String(note.excerpt||'').slice(0,220),
+      category:String(note.category||'その他').slice(0,40),
+      tags:locked?[]:Array.isArray(note.tags)?note.tags.filter(t=>typeof t==='string').slice(0,20):[],
+      createdAt:note.createdAt||'',updatedAt:note.updatedAt||'',
+      access:locked?note.access:{mode:'public'}
     };
   }
   function formattedDate(value) {
@@ -110,10 +116,10 @@
     count.textContent=filtered.length;
     const grid=$('notes-grid'); grid.replaceChildren();
     for (const note of filtered) {
-      const card=document.createElement('article'); card.className='note-card'; card.tabIndex=0;
+      const card=document.createElement('article'); card.className='note-card'+(note.access.mode==='protected'?' is-locked':''); card.tabIndex=0;
       card.setAttribute('role','button'); card.setAttribute('aria-label',`${note.title}を読む`);
-      const excerpt=note.excerpt||note.content.replace(/[#*`_>\[\]()]/g,'').slice(0,110);
-      card.innerHTML=`<div class="card-top"><span class="category-label">${escapeHTML(note.category)}</span><span class="card-date">${escapeHTML(formattedDate(note.updatedAt))}</span></div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(excerpt)}</p><div class="card-bottom"><div class="tag-list">${note.tags.slice(0,3).map(tag=>`<span>#${escapeHTML(tag)}</span>`).join('')}</div><span>読む ↗</span></div>`;
+      const excerpt=note.access.mode==='protected'?'本文はパスワードで保護されています。':(note.excerpt||note.content.replace(/[#*`_>\[\]()]/g,'').slice(0,110));
+      card.innerHTML=`<div class="card-top"><span class="category-label">${escapeHTML(note.category)}</span><span class="card-date">${escapeHTML(formattedDate(note.updatedAt))}</span></div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(excerpt)}</p><div class="card-bottom"><div class="tag-list">${note.tags.slice(0,3).map(tag=>`<span>#${escapeHTML(tag)}</span>`).join('')}</div><span>${note.access.mode==='protected'?'🔒 鍵付き':'読む ↗'}</span></div>`;
       card.addEventListener('click',()=>openArticle(note.id));
       card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArticle(note.id);}});
       grid.append(card);
@@ -121,11 +127,37 @@
     $('empty-state').classList.toggle('hidden',filtered.length!==0);
     show('list',label);
   }
+  function showLock(note, body) {
+    const card=document.createElement('section');card.className='nl-locked-card';
+    const icon=document.createElement('div');icon.className='nl-locked-symbol';icon.textContent='🔒';card.append(icon);
+    const title=document.createElement('h2');title.className='nl-locked-title';title.textContent='鍵付きの記事';card.append(title);
+    const desc=document.createElement('p');desc.className='nl-locked-desc';desc.textContent='この記事を読むにはパスワードが必要です。';card.append(desc);
+    const form=document.createElement('form');form.className='nl-unlock-form';
+    const password=document.createElement('input');password.type='password';password.required=true;password.className='nl-unlock-input';password.autocomplete='current-password';password.placeholder='パスワードを入力';password.setAttribute('aria-label','記事のパスワード');form.append(password);
+    const button=document.createElement('button');button.type='submit';button.className='nl-unlock-button';button.textContent='鍵を開ける';form.append(button);
+    const error=document.createElement('p');error.className='nl-unlock-error';error.setAttribute('role','status');form.append(error);
+    card.append(form);body.append(card);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();button.disabled=true;error.textContent='';
+      try {
+        const plain=await window.YohakuLockCrypto.decryptNote(note.access,password.value);
+        const data=JSON.parse(plain);
+        if(typeof data.content!=='string'||typeof data.excerpt!=='string'||!Array.isArray(data.tags))throw new Error('本文の形式が不正');
+        if(location.hash!=='#note/'+encodeURIComponent(note.id))return;
+        $('reader-excerpt').textContent=data.excerpt;
+        $('reader-body').innerHTML=markdown(data.content);
+        const tags=$('reader-tags');tags.replaceChildren();
+        data.tags.filter(t=>typeof t==='string').slice(0,20).forEach(tag=>{const span=document.createElement('span');span.textContent='#'+tag;tags.append(span)});
+      } catch(e){error.textContent='パスワードが違うか、記事を読み込めませんでした。';password.focus()}
+      finally{password.value='';button.disabled=false}
+    });
+  }
   function openArticle(id) {
     const note=state.notes.find(n=>n.id===id); if(!note)return;
     $('reader-meta').textContent=`${note.category} / ${formattedDate(note.createdAt)}`;
     $('reader-title').textContent=note.title; $('reader-excerpt').textContent=note.excerpt;
-    $('reader-body').innerHTML=markdown(note.content);
+    if(note.access.mode==='protected'){ $('reader-body').replaceChildren();showLock(note,$('reader-body')); }
+    else $('reader-body').innerHTML=markdown(note.content);
     const tags=$('reader-tags');tags.replaceChildren();
     for(const tag of note.tags){const span=document.createElement('span');span.textContent=`#${tag}`;tags.append(span);}
     location.hash=`note/${encodeURIComponent(note.id)}`;
